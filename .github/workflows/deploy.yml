@@ -27,7 +27,10 @@ jobs:
 
       # 4. Build Project (Output ke folder 'out')
       - name: 🏗️ Build Project
-        run: npm run build
+        env: 
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+        run: npm run build 
 
       # 5. Deploy via FTP
       - name: 🚀 Deploy to Hostinger
