@@ -1,0 +1,44 @@
+name: Deploy Next.js to Hostinger
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Ambil source code
+      - name: 🚚 Checkout Code
+        uses: actions/checkout@v4
+
+      # 2. Setup Node.js Environment
+      - name: 🟢 Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20' # Sesuaikan dengan versi lokal Anda
+          cache: 'npm'
+
+      # 3. Install Dependencies
+      - name: 📦 Install Dependencies
+        run: npm ci
+
+      # 4. Build Project (Output ke folder 'out')
+      - name: 🏗️ Build Project
+        run: npm run build
+
+      # 5. Deploy via FTP
+      - name: 🚀 Deploy to Hostinger
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          # Folder hasil build Next.js (static export)
+          local-dir: ./out/
+          # Folder tujuan di hosting (biasanya public_html)
+          server-dir: ./public_html/
+          # Hati-hati: opsi ini menghapus file lama di server yang tidak ada di git
+          dangerous-clean-slate: true
