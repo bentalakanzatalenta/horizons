@@ -39,6 +39,6 @@ jobs:
           # Folder hasil build Next.js (static export)
           local-dir: ./dist/
           # Folder tujuan di hosting (biasanya public_html)
-          server-dir: ./public_html/
+          server-dir: ./
           # Hati-hati: opsi ini menghapus file lama di server yang tidak ada di git
           dangerous-clean-slate: true
