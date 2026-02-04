@@ -37,7 +37,7 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           # Folder hasil build Next.js (static export)
-          local-dir: ./out/
+          local-dir: ./dist/
           # Folder tujuan di hosting (biasanya public_html)
           server-dir: ./public_html/
           # Hati-hati: opsi ini menghapus file lama di server yang tidak ada di git
