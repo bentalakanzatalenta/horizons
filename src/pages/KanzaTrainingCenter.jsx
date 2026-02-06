@@ -2,21 +2,21 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
-import { 
-  Compass, 
-  TrendingUp, 
-  Heart, 
-  School, 
-  User, 
-  ShieldCheck, 
-  Scale, 
-  RefreshCw, 
-  Users, 
-  ClipboardList, 
-  UserPlus, 
-  Presentation, 
-  Building2, 
-  ArrowRight, 
+import {
+  Compass,
+  TrendingUp,
+  Heart,
+  School,
+  User,
+  ShieldCheck,
+  Scale,
+  RefreshCw,
+  Users,
+  ClipboardList,
+  UserPlus,
+  Presentation,
+  Building2,
+  ArrowRight,
   CheckCircle2,
   GraduationCap,
   Baby,
@@ -32,8 +32,15 @@ import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/use-toast';
 import { Link } from 'react-router-dom';
 
+import { useSiteContent } from '@/hooks/useSiteContent';
+
 const KanzaTrainingCenter = () => {
   const { toast } = useToast();
+  const { getContent } = useSiteContent();
+  const kanzaContent = getContent('kanza_content', {});
+
+  const heroTitleText = kanzaContent.hero_title;
+  const heroDescText = kanzaContent.hero_desc || "Kanza Talenta Center merupakan pusat identifikasi, pendampingan, dan pengembangan potensi, bakat, dan talenta berbasis pendekatan fitrah, psikologi perkembangan, dan kesehatan mental.";
 
   const handleActionClick = (actionName) => {
     toast({
@@ -203,13 +210,13 @@ const KanzaTrainingCenter = () => {
       </Helmet>
 
       <div className="min-h-screen bg-stone-50 font-sans">
-        
+
         {/* Hero Section */}
         <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
           <div className="absolute inset-0 z-0">
-            <img 
-              src="https://images.unsplash.com/photo-1687600154329-150952c73169" 
-              alt="Mentoring session" 
+            <img
+              src="https://images.unsplash.com/photo-1687600154329-150952c73169"
+              alt="Mentoring session"
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-orange-950/90 via-amber-900/80 to-transparent mix-blend-multiply"></div>
@@ -227,30 +234,34 @@ const KanzaTrainingCenter = () => {
                 <Brain className="w-5 h-5 text-orange-200" />
                 <span className="text-orange-50 font-medium text-sm tracking-wide">Pusat Pengembangan Potensi</span>
               </div>
-              
+
               <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-8 leading-tight">
-                Temukan Potensi, <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-200 to-amber-200">
-                  Perkuat Peran Pendidik
-                </span>
+                {heroTitleText ? heroTitleText : (
+                  <>
+                    Temukan Potensi, <br />
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-200 to-amber-200">
+                      Perkuat Peran Pendidik
+                    </span>
+                  </>
+                )}
               </h1>
-              
+
               <p className="text-lg md:text-xl text-orange-50 mb-10 leading-relaxed font-light">
-                Kanza Talenta Center merupakan pusat identifikasi, pendampingan, dan pengembangan potensi, bakat, dan talenta berbasis pendekatan fitrah, psikologi perkembangan, dan kesehatan mental.
+                {heroDescText}
               </p>
-              
+
               <div className="flex flex-col sm:flex-row gap-5">
-                <Button 
+                <Button
                   onClick={() => handleActionClick("Kenali Potensi")}
-                  size="lg" 
+                  size="lg"
                   className="bg-orange-600 hover:bg-orange-700 text-white text-lg px-8 py-6 rounded-full shadow-xl transition-all hover:scale-105 border-0"
                 >
                   Kenali Potensi
                 </Button>
-                <Button 
+                <Button
                   onClick={() => handleActionClick("Info Training Pendidik")}
-                  size="lg" 
-                  variant="outline" 
+                  size="lg"
+                  variant="outline"
                   className="bg-white/10 backdrop-blur-sm border-white/30 text-white hover:bg-white/20 text-lg px-8 py-6 rounded-full transition-all"
                 >
                   Ikuti Training Pendidik
@@ -274,16 +285,16 @@ const KanzaTrainingCenter = () => {
               >
                 <div className="absolute -top-4 -left-4 w-full h-full bg-orange-100 rounded-3xl transform -rotate-3"></div>
                 <div className="relative bg-white p-8 md:p-12 rounded-3xl shadow-xl border border-orange-50">
-                   <div className="w-16 h-16 bg-gradient-to-br from-orange-500 to-amber-500 rounded-2xl flex items-center justify-center mb-6 text-white">
-                     <Heart className="w-8 h-8" />
-                   </div>
-                   <h3 className="text-2xl font-bold text-gray-900 mb-4">Mitra Tumbuh Kembang</h3>
-                   <p className="text-gray-600 leading-relaxed mb-6">
-                     Kami percaya bahwa setiap individu lahir dengan fitrah yang baik dan potensi yang unik. Tugas pendidikan adalah menumbuhkan benih-benih kebaikan tersebut.
-                   </p>
-                   <p className="text-gray-600 leading-relaxed">
-                     Kanza Talenta Center hadir untuk mendampingi proses tersebut dengan pendekatan yang ilmiah namun tetap menyentuh sisi kemanusiaan.
-                   </p>
+                  <div className="w-16 h-16 bg-gradient-to-br from-orange-500 to-amber-500 rounded-2xl flex items-center justify-center mb-6 text-white">
+                    <Heart className="w-8 h-8" />
+                  </div>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-4">Mitra Tumbuh Kembang</h3>
+                  <p className="text-gray-600 leading-relaxed mb-6">
+                    Kami percaya bahwa setiap individu lahir dengan fitrah yang baik dan potensi yang unik. Tugas pendidikan adalah menumbuhkan benih-benih kebaikan tersebut.
+                  </p>
+                  <p className="text-gray-600 leading-relaxed">
+                    Kanza Talenta Center hadir untuk mendampingi proses tersebut dengan pendekatan yang ilmiah namun tetap menyentuh sisi kemanusiaan.
+                  </p>
                 </div>
               </motion.div>
 
@@ -296,7 +307,7 @@ const KanzaTrainingCenter = () => {
               >
                 <span className="text-orange-600 font-semibold tracking-wider uppercase text-sm">Tentang Kami</span>
                 <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
-                  Unit Pengembangan Potensi <br/>Yayasan Bentala Kanza Talenta
+                  Unit Pengembangan Potensi <br />Yayasan Bentala Kanza Talenta
                 </h2>
                 <p className="text-lg text-gray-600 leading-relaxed">
                   Sebagai unit layanan profesional, Kanza Talenta Center berdedikasi pada pengembangan sumber daya manusia melalui integrasi psikologi, pendidikan, dan nilai-nilai fitrah.
@@ -345,7 +356,7 @@ const KanzaTrainingCenter = () => {
         {/* Pendekatan */}
         <section className="py-20 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
@@ -355,7 +366,7 @@ const KanzaTrainingCenter = () => {
               <p className="text-gray-600">Metodologi yang kami gunakan menjamin proses yang aman dan efektif</p>
             </motion.div>
 
-            <motion.div 
+            <motion.div
               variants={staggerContainer}
               initial="hidden"
               whileInView="visible"
@@ -385,13 +396,13 @@ const KanzaTrainingCenter = () => {
         <section className="py-20 bg-stone-900 text-stone-50 relative overflow-hidden">
           {/* Background Image Overlay */}
           <div className="absolute inset-0 z-0 opacity-10">
-            <img 
-              src="https://images.unsplash.com/photo-1681745207024-42f0dfbcedd5" 
-              alt="Services background" 
+            <img
+              src="https://images.unsplash.com/photo-1681745207024-42f0dfbcedd5"
+              alt="Services background"
               className="w-full h-full object-cover grayscale"
             />
           </div>
-          
+
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="text-center mb-16">
               <span className="text-orange-400 font-bold tracking-wider uppercase text-sm">Katalog Layanan</span>
@@ -426,14 +437,14 @@ const KanzaTrainingCenter = () => {
                       <p className="text-sm text-white">{service.target}</p>
                     </div>
                     <div className="flex gap-3 mt-auto">
-                      <Button 
+                      <Button
                         onClick={() => handleActionClick(`Detail: ${service.title}`)}
-                        variant="outline" 
+                        variant="outline"
                         className="flex-1 border-stone-600 text-stone-200 hover:bg-stone-700 hover:text-white"
                       >
                         Detail
                       </Button>
-                      <Button 
+                      <Button
                         onClick={() => handleActionClick(`Daftar: ${service.title}`)}
                         className="flex-1 bg-orange-600 hover:bg-orange-700 text-white border-0"
                       >
@@ -485,13 +496,13 @@ const KanzaTrainingCenter = () => {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
               >
-                <img 
-                  src="https://images.unsplash.com/photo-1675270714610-11a5cadcc7b3" 
-                  alt="Counseling session" 
+                <img
+                  src="https://images.unsplash.com/photo-1675270714610-11a5cadcc7b3"
+                  alt="Counseling session"
                   className="rounded-3xl shadow-2xl w-full object-cover h-[500px]"
                 />
               </motion.div>
-              
+
               <div className="space-y-8">
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
@@ -540,9 +551,9 @@ const KanzaTrainingCenter = () => {
         <section className="py-24 relative overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-br from-orange-600 to-amber-600"></div>
           <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
-          
+
           <div className="relative z-10 max-w-4xl mx-auto px-4 text-center">
-            <motion.h2 
+            <motion.h2
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -550,24 +561,24 @@ const KanzaTrainingCenter = () => {
             >
               "Setiap individu memiliki potensi unik. Pendidik yang tepat membantu potensi itu bertumbuh dengan sehat."
             </motion.h2>
-            
-            <motion.div 
+
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
               className="flex flex-col sm:flex-row gap-4 justify-center"
             >
-              <Button 
+              <Button
                 onClick={() => handleActionClick("Mulai Konsultasi")}
-                size="lg" 
+                size="lg"
                 className="bg-white text-orange-900 hover:bg-orange-50 text-lg px-8 py-6 rounded-full font-bold shadow-xl"
               >
                 Mulai Konsultasi
               </Button>
-              <Button 
+              <Button
                 onClick={() => handleActionClick("Ikuti Training")}
-                size="lg" 
+                size="lg"
                 variant="outline"
                 className="bg-transparent border-2 border-white text-white hover:bg-white/10 text-lg px-8 py-6 rounded-full font-bold"
               >

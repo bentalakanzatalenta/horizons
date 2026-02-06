@@ -1,23 +1,30 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
-import { 
-  Heart, 
-  Users, 
-  School, 
-  Stethoscope, 
-  CheckCircle, 
-  ArrowRight, 
-  TrendingUp, 
-  FolderHeart as HandHeart, 
-  GraduationCap 
+import {
+  Heart,
+  Users,
+  School,
+  Stethoscope,
+  CheckCircle,
+  ArrowRight,
+  TrendingUp,
+  FolderHeart as HandHeart,
+  GraduationCap
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/use-toast';
 import { Link } from 'react-router-dom';
 
+import { useSiteContent } from '@/hooks/useSiteContent';
+
 const BentalaFoundation = () => {
   const { toast } = useToast();
+  const { getContent } = useSiteContent();
+  const bentalaContent = getContent('bentala_content', {});
+
+  const heroTitleText = bentalaContent.hero_title || "🌱 Program Bentala Foundation";
+  const heroDescText = bentalaContent.hero_desc || "Kami hadir sebagai jembatan kebaikan, menghubungkan para dermawan dengan mereka yang membutuhkan. Melalui program terintegrasi di bidang pendidikan, sosial, dan kemanusiaan, kami bertekad membangun peradaban yang lebih bermartabat.";
 
   const handleSponsorClick = () => {
     toast({
@@ -124,7 +131,7 @@ const BentalaFoundation = () => {
             <div className="absolute top-20 left-10 w-72 h-72 bg-orange-400 rounded-full blur-3xl"></div>
             <div className="absolute bottom-20 right-10 w-96 h-96 bg-amber-400 rounded-full blur-3xl"></div>
           </div>
-          
+
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <motion.div
@@ -136,20 +143,20 @@ const BentalaFoundation = () => {
                   <Heart className="w-5 h-5 text-orange-700" />
                   <span className="text-orange-900 font-semibold text-sm">Unit Sosial & Kemanusiaan</span>
                 </div>
-                
+
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-orange-900 mb-6 leading-tight">
-                  🌱 Program Bentala Foundation
+                  {heroTitleText}
                 </h1>
                 <h2 className="text-2xl font-medium text-orange-800 mb-6">
                   Yayasan Bentala Kanza Talenta
                 </h2>
-                
+
                 <p className="text-xl text-gray-700 mb-8 leading-relaxed">
-                  Kami hadir sebagai jembatan kebaikan, menghubungkan para dermawan dengan mereka yang membutuhkan. Melalui program terintegrasi di bidang pendidikan, sosial, dan kemanusiaan, kami bertekad membangun peradaban yang lebih bermartabat.
+                  {heroDescText}
                 </p>
-                
+
                 <div className="flex flex-col sm:flex-row gap-4">
-                  <Button 
+                  <Button
                     onClick={handleSponsorClick}
                     className="bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white px-8 py-6 text-lg shadow-lg hover:shadow-xl transition-all"
                   >
@@ -157,7 +164,7 @@ const BentalaFoundation = () => {
                     <ArrowRight className="ml-2 w-5 h-5" />
                   </Button>
                   <Link to="/program">
-                    <Button 
+                    <Button
                       variant="outline"
                       className="border-2 border-orange-600 text-orange-900 hover:bg-orange-50 px-8 py-6 text-lg w-full sm:w-auto"
                     >
@@ -173,8 +180,8 @@ const BentalaFoundation = () => {
                 transition={{ duration: 0.8 }}
                 className="relative"
               >
-                <img 
-                  alt="Anak-anak yang mendapat dukungan dari Bentala Foundation" 
+                <img
+                  alt="Anak-anak yang mendapat dukungan dari Bentala Foundation"
                   className="rounded-3xl shadow-2xl w-full h-[400px] lg:h-[500px] object-cover"
                   src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c"
                 />
@@ -257,12 +264,12 @@ const BentalaFoundation = () => {
                         </div>
                         <span className="text-2xl">{program.emoji}</span>
                       </div>
-                      
+
                       <h3 className="text-2xl font-bold text-gray-900 mb-2">{program.title}</h3>
                       <p className="text-orange-600 font-medium text-sm mb-4">
                         {program.subtitle}
                       </p>
-                      
+
                       <div className="mt-4 mb-6">
                         <ul className="space-y-3">
                           {program.points.map((point, idx) => (
@@ -313,11 +320,10 @@ const BentalaFoundation = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: index * 0.1 }}
-                  className={`rounded-3xl p-8 flex flex-col ${
-                    tier.highlighted 
-                      ? 'bg-gradient-to-br from-orange-600 to-amber-600 text-white shadow-2xl scale-105 border-none z-10' 
+                  className={`rounded-3xl p-8 flex flex-col ${tier.highlighted
+                      ? 'bg-gradient-to-br from-orange-600 to-amber-600 text-white shadow-2xl scale-105 border-none z-10'
                       : 'bg-white shadow-xl border border-orange-100'
-                  } hover:shadow-2xl transition-all duration-300 relative`}
+                    } hover:shadow-2xl transition-all duration-300 relative`}
                 >
                   {tier.highlighted && (
                     <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
@@ -326,7 +332,7 @@ const BentalaFoundation = () => {
                       </span>
                     </div>
                   )}
-                  
+
                   <div className="mb-6 text-center">
                     <h3 className={`text-2xl font-bold mb-2 ${tier.highlighted ? 'text-white' : 'text-orange-900'}`}>
                       {tier.name}
@@ -340,39 +346,37 @@ const BentalaFoundation = () => {
                       {tier.period}
                     </span>
                   </div>
-                  
+
                   <div className="space-y-4 mb-8 flex-grow">
                     {tier.features.map((feature, idx) => (
                       <div key={idx} className="flex items-start space-x-3">
-                        <CheckCircle className={`w-5 h-5 flex-shrink-0 mt-0.5 ${
-                          tier.highlighted ? 'text-orange-200' : 'text-orange-500'
-                        }`} />
+                        <CheckCircle className={`w-5 h-5 flex-shrink-0 mt-0.5 ${tier.highlighted ? 'text-orange-200' : 'text-orange-500'
+                          }`} />
                         <span className={`text-sm ${tier.highlighted ? 'text-orange-50' : 'text-gray-600'}`}>
                           {feature}
                         </span>
                       </div>
                     ))}
                   </div>
-                  
-                  <Button 
+
+                  <Button
                     onClick={handleSponsorClick}
-                    className={`w-full py-6 text-lg font-bold shadow-lg ${
-                      tier.highlighted 
-                        ? 'bg-white text-orange-700 hover:bg-orange-50' 
+                    className={`w-full py-6 text-lg font-bold shadow-lg ${tier.highlighted
+                        ? 'bg-white text-orange-700 hover:bg-orange-50'
                         : 'bg-gradient-to-r from-orange-600 to-amber-600 text-white hover:from-orange-700 hover:to-amber-700'
-                    }`}
+                      }`}
                   >
                     Pilih Paket Ini
                   </Button>
                 </motion.div>
               ))}
             </div>
-            
+
             <div className="mt-12 text-center">
-               <p className="text-gray-600 mb-4">Ingin berdonasi dengan nominal lain atau untuk program khusus?</p>
-               <Button variant="outline" className="border-orange-500 text-orange-700 hover:bg-orange-50">
-                 Hubungi Layanan Donatur
-               </Button>
+              <p className="text-gray-600 mb-4">Ingin berdonasi dengan nominal lain atau untuk program khusus?</p>
+              <Button variant="outline" className="border-orange-500 text-orange-700 hover:bg-orange-50">
+                Hubungi Layanan Donatur
+              </Button>
             </div>
           </div>
         </section>
@@ -393,7 +397,7 @@ const BentalaFoundation = () => {
                 Bergabunglah bersama kami untuk mewujudkan senyum di wajah mereka. Sekecil apapun bantuan Anda, sangat berarti bagi masa depan mereka.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button 
+                <Button
                   onClick={handleSponsorClick}
                   className="bg-white text-orange-900 hover:bg-orange-50 px-8 py-6 text-lg shadow-xl"
                 >
@@ -401,7 +405,7 @@ const BentalaFoundation = () => {
                   <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
                 <Link to="/kontak-bergabung">
-                  <Button 
+                  <Button
                     variant="outline"
                     className="border-2 border-white text-white hover:bg-white/10 px-8 py-6 text-lg w-full sm:w-auto"
                   >

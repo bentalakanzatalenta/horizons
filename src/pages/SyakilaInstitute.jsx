@@ -2,15 +2,15 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
-import { 
-  Laptop, 
-  Brain, 
-  Target, 
-  Users, 
-  ArrowRight, 
-  BookOpen, 
-  CheckCircle, 
-  Lightbulb, 
+import {
+  Laptop,
+  Brain,
+  Target,
+  Users,
+  ArrowRight,
+  BookOpen,
+  CheckCircle,
+  Lightbulb,
   Briefcase,
   UserCheck,
   Heart,
@@ -27,8 +27,16 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/components/ui/use-toast';
 import { Link } from 'react-router-dom';
 
+import { useSiteContent } from '@/hooks/useSiteContent';
+
 const SyakilaInstitute = () => {
   const { toast } = useToast();
+  const { getContent } = useSiteContent();
+  const syakilaInstitute = getContent('syakila_institute_content', {});
+
+  const heroTitleText = syakilaInstitute.hero_title;
+  const heroDescText = syakilaInstitute.hero_desc || "Syakila Institute merupakan cikal bakal institute yang menyelenggarakan kelas-kelas daring yang berfokus pada pengembangan hard skill dan soft skill. Pembelajaran dirancang aplikatif, relevan dengan kehidupan nyata, serta mendukung pengembangan manusia berbasis fitrah, kesadaran diri, dan keberlanjutan.";
+  const aboutDescText = syakilaInstitute.about_desc;
 
   const handleEnrollClick = (courseName) => {
     toast({
@@ -203,14 +211,14 @@ const SyakilaInstitute = () => {
       </Helmet>
 
       <div className="min-h-screen font-sans bg-stone-50">
-        
+
         {/* Hero Section */}
         <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
           {/* Background Image */}
           <div className="absolute inset-0 z-0">
-            <img 
-              src="https://images.unsplash.com/photo-1608600712992-03e5325d94c8" 
-              alt="Learning environment" 
+            <img
+              src="https://images.unsplash.com/photo-1608600712992-03e5325d94c8"
+              alt="Learning environment"
               className="w-full h-full object-cover"
             />
             {/* Gradient Overlay */}
@@ -228,30 +236,34 @@ const SyakilaInstitute = () => {
                 <Laptop className="w-5 h-5 text-orange-300" />
                 <span className="text-orange-50 font-medium text-sm tracking-wide">Platform Belajar Online Terpadu</span>
               </div>
-              
+
               <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-8 leading-tight tracking-tight">
-                Bangun Kompetensi, <br className="hidden md:block"/>
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-200 to-amber-200">
-                  Wujudkan Potensi Terbaikmu
-                </span>
+                {heroTitleText ? heroTitleText : (
+                  <>
+                    Bangun Kompetensi, <br className="hidden md:block" />
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-200 to-amber-200">
+                      Wujudkan Potensi Terbaikmu
+                    </span>
+                  </>
+                )}
               </h1>
-              
+
               <p className="text-lg md:text-xl text-orange-50 mb-10 max-w-4xl mx-auto leading-relaxed font-light">
-                Syakila Institute merupakan cikal bakal institute yang menyelenggarakan kelas-kelas daring yang berfokus pada pengembangan hard skill dan soft skill. Pembelajaran dirancang aplikatif, relevan dengan kehidupan nyata, serta mendukung pengembangan manusia berbasis fitrah, kesadaran diri, dan keberlanjutan.
+                {heroDescText}
               </p>
-              
+
               <div className="flex flex-col sm:flex-row gap-5 justify-center">
-                <Button 
+                <Button
                   onClick={() => document.getElementById('katalog-kelas').scrollIntoView({ behavior: 'smooth' })}
-                  size="lg" 
+                  size="lg"
                   className="bg-white text-orange-900 hover:bg-orange-50 text-lg px-8 py-6 rounded-full font-bold shadow-xl transition-all hover:scale-105"
                 >
                   Lihat Katalog Kelas
                 </Button>
-                <Button 
+                <Button
                   onClick={() => handleEnrollClick()}
-                  size="lg" 
-                  variant="outline" 
+                  size="lg"
+                  variant="outline"
                   className="border-2 border-orange-200 text-orange-100 hover:bg-white/10 hover:text-white text-lg px-8 py-6 rounded-full font-bold transition-all"
                 >
                   Mulai Belajar
@@ -260,9 +272,9 @@ const SyakilaInstitute = () => {
               </div>
             </motion.div>
           </div>
-          
+
           {/* Scroll Indicator */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1, duration: 1 }}
@@ -296,12 +308,18 @@ const SyakilaInstitute = () => {
                       <p className="text-orange-600 text-sm">Unit Yayasan Bentala Kanza Talenta</p>
                     </div>
                   </div>
-                  <p className="text-gray-700 leading-relaxed mb-6">
-                    Sebagai bagian integral dari Yayasan Bentala Kanza Talenta, kami hadir dengan visi besar untuk menjadi pusat inkubasi talenta. Kami percaya bahwa pendidikan tidak berhenti di bangku sekolah formal.
-                  </p>
-                  <p className="text-gray-700 leading-relaxed">
-                    Kami memfasilitasi pembelajaran seumur hidup (lifelong learning) yang menjembatani kesenjangan antara teori akademik dan kebutuhan praktis dunia nyata.
-                  </p>
+                  {aboutDescText ? (
+                    <p className="text-gray-700 leading-relaxed mb-6 whitespace-pre-wrap">{aboutDescText}</p>
+                  ) : (
+                    <>
+                      <p className="text-gray-700 leading-relaxed mb-6">
+                        Sebagai bagian integral dari Yayasan Bentala Kanza Talenta, kami hadir dengan visi besar untuk menjadi pusat inkubasi talenta. Kami percaya bahwa pendidikan tidak berhenti di bangku sekolah formal.
+                      </p>
+                      <p className="text-gray-700 leading-relaxed">
+                        Kami memfasilitasi pembelajaran seumur hidup (lifelong learning) yang menjembatani kesenjangan antara teori akademik dan kebutuhan praktis dunia nyata.
+                      </p>
+                    </>
+                  )}
                 </div>
               </motion.div>
 
@@ -417,7 +435,7 @@ const SyakilaInstitute = () => {
               <p className="text-lg text-gray-600">Metode kami dirancang untuk memastikan pemahaman yang mendalam</p>
             </motion.div>
 
-            <motion.div 
+            <motion.div
               variants={containerVariants}
               initial="hidden"
               whileInView="visible"
@@ -481,9 +499,9 @@ const SyakilaInstitute = () => {
                         </div>
                         <h3 className="text-xl font-bold text-gray-900 mb-3 line-clamp-2 min-h-[3.5rem]">{course.title}</h3>
                         <p className="text-gray-600 text-sm leading-relaxed mb-6 flex-grow">{course.description}</p>
-                        
+
                         <div className="mt-auto pt-4 border-t border-gray-100">
-                          <Button 
+                          <Button
                             onClick={() => handleEnrollClick(course.title)}
                             className="w-full bg-orange-600 hover:bg-orange-700 text-white"
                           >
@@ -532,17 +550,17 @@ const SyakilaInstitute = () => {
         <section className="py-20 bg-stone-900 text-white overflow-hidden relative">
           <div className="absolute top-0 right-0 w-96 h-96 bg-orange-500 rounded-full blur-[120px] opacity-20"></div>
           <div className="absolute bottom-0 left-0 w-80 h-80 bg-amber-500 rounded-full blur-[100px] opacity-20"></div>
-          
+
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="grid lg:grid-cols-2 gap-16 items-center">
               <div className="space-y-8">
                 <h2 className="text-3xl md:text-5xl font-bold leading-tight">
-                  Mengapa Memilih <br/>
+                  Mengapa Memilih <br />
                   <span className="text-orange-400">Syakila Institute?</span>
                 </h2>
                 <div className="space-y-4">
                   {benefits.map((benefit, index) => (
-                    <motion.div 
+                    <motion.div
                       key={index}
                       initial={{ opacity: 0, x: -20 }}
                       whileInView={{ opacity: 1, x: 0 }}
@@ -560,9 +578,9 @@ const SyakilaInstitute = () => {
               </div>
               <div className="relative">
                 <div className="absolute inset-0 bg-gradient-to-br from-orange-500 to-amber-500 rounded-2xl transform rotate-3 opacity-30"></div>
-                <img 
-                  src="https://images.unsplash.com/photo-1531482615713-2afd69097998" 
-                  alt="Students collaborating" 
+                <img
+                  src="https://images.unsplash.com/photo-1531482615713-2afd69097998"
+                  alt="Students collaborating"
                   className="relative rounded-2xl shadow-2xl transform -rotate-3 hover:rotate-0 transition-transform duration-500 object-cover h-[500px] w-full"
                 />
               </div>
@@ -573,9 +591,9 @@ const SyakilaInstitute = () => {
         {/* Final CTA */}
         <section className="relative py-24 bg-orange-600 overflow-hidden">
           <div className="absolute inset-0">
-            <img 
-              src="https://images.unsplash.com/photo-1681745207022-51332f176844" 
-              alt="Background pattern" 
+            <img
+              src="https://images.unsplash.com/photo-1681745207022-51332f176844"
+              alt="Background pattern"
               className="w-full h-full object-cover opacity-10 mix-blend-overlay"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-orange-900/90 to-orange-600/90"></div>
@@ -589,17 +607,17 @@ const SyakilaInstitute = () => {
               Temukan kelas yang sesuai dengan kebutuhan dan tahap hidupmu. Bergabunglah dengan ribuan pembelajar lainnya di Syakila Institute.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-              <Button 
+              <Button
                 onClick={() => document.getElementById('katalog-kelas').scrollIntoView({ behavior: 'smooth' })}
-                size="lg" 
+                size="lg"
                 className="bg-white text-orange-900 hover:bg-orange-50 text-lg px-8 py-6 rounded-full font-bold shadow-lg"
               >
                 Jelajahi Kelas
               </Button>
-              <Button 
+              <Button
                 onClick={() => handleEnrollClick()}
-                size="lg" 
-                variant="outline" 
+                size="lg"
+                variant="outline"
                 className="border-2 border-orange-200 text-white hover:bg-white/10 text-lg px-8 py-6 rounded-full font-bold"
               >
                 Daftar Sekarang

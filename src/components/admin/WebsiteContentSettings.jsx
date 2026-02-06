@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
-import { Save, Plus, Trash2, Loader2, Building, PenTool, Image as ImageIcon, MapPin, Phone, Mail, Clock, Home, Info, BookOpen } from 'lucide-react';
+import { Save, Plus, Trash2, Loader2, Building, PenTool, Image as ImageIcon, MapPin, Phone, Mail, Clock, Home, Info, BookOpen, FileText, Scale, GraduationCap, Heart, Lightbulb } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/use-toast';
 import { supabase } from '@/lib/customSupabaseClient';
@@ -46,6 +46,17 @@ const WebsiteContentSettings = () => {
         other_programs_desc: ''
     });
 
+    // New State for Unit Pages
+    const [sekolahSyakila, setSekolahSyakila] = useState({});
+    const [syakilaInstitute, setSyakilaInstitute] = useState({});
+    const [kanzaContent, setKanzaContent] = useState({});
+    const [bentalaContent, setBentalaContent] = useState({});
+
+    // New State for Report & Legal Pages
+    const [annualReport, setAnnualReport] = useState({});
+    const [financialReport, setFinancialReport] = useState({});
+    const [legalContent, setLegalContent] = useState({});
+
     const fetchData = async () => {
         setLoading(true);
         try {
@@ -60,6 +71,15 @@ const WebsiteContentSettings = () => {
                     if (item.key === 'home_content') setHomeContent(item.value || {});
                     if (item.key === 'about_content') setAboutContent(item.value || {});
                     if (item.key === 'programs_content') setProgramsContent(item.value || {});
+
+                    // Load new content
+                    if (item.key === 'sekolah_syakila_content') setSekolahSyakila(item.value || {});
+                    if (item.key === 'syakila_institute_content') setSyakilaInstitute(item.value || {});
+                    if (item.key === 'kanza_content') setKanzaContent(item.value || {});
+                    if (item.key === 'bentala_content') setBentalaContent(item.value || {});
+                    if (item.key === 'annual_report_content') setAnnualReport(item.value || {});
+                    if (item.key === 'financial_report_content') setFinancialReport(item.value || {});
+                    if (item.key === 'legal_content') setLegalContent(item.value || {});
                 });
             }
         } catch (error) {
@@ -359,6 +379,288 @@ const WebsiteContentSettings = () => {
                         </div>
                     </div>
 
+                </div>
+            </section>
+
+            {/* Halaman Unit: Sekolah Syakila */}
+            <section className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                <div className="flex justify-between items-center mb-6">
+                    <div className="flex items-center gap-3">
+                        <div className="p-2 bg-orange-100 rounded-lg text-orange-600"><GraduationCap className="w-5 h-5" /></div>
+                        <div>
+                            <h2 className="text-lg font-bold text-gray-900">Halaman Sekolah Syakila</h2>
+                            <p className="text-sm text-gray-500">Konten untuk halaman Sekolah Syakila</p>
+                        </div>
+                    </div>
+                    <Button onClick={() => handleSave('sekolah_syakila_content', sekolahSyakila)} disabled={saving} size="sm">
+                        <Save className="w-4 h-4 mr-2" /> Simpan
+                    </Button>
+                </div>
+                <div className="space-y-4">
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">Judul Hero (Ayat/Quote)</label>
+                        <textarea
+                            value={sekolahSyakila.hero_title || ''}
+                            onChange={(e) => setSekolahSyakila({ ...sekolahSyakila, hero_title: e.target.value })}
+                            className="w-full p-2 border rounded-md"
+                            rows={2}
+                        />
+                    </div>
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">Deskripsi Hero</label>
+                        <textarea
+                            value={sekolahSyakila.hero_desc || ''}
+                            onChange={(e) => setSekolahSyakila({ ...sekolahSyakila, hero_desc: e.target.value })}
+                            className="w-full p-2 border rounded-md"
+                            rows={3}
+                        />
+                    </div>
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">Visi Sekolah</label>
+                        <textarea
+                            value={sekolahSyakila.vision_text || ''}
+                            onChange={(e) => setSekolahSyakila({ ...sekolahSyakila, vision_text: e.target.value })}
+                            className="w-full p-2 border rounded-md"
+                            rows={2}
+                        />
+                    </div>
+                </div>
+            </section>
+
+            {/* Halaman Unit: Syakila Institute */}
+            <section className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                <div className="flex justify-between items-center mb-6">
+                    <div className="flex items-center gap-3">
+                        <div className="p-2 bg-blue-100 rounded-lg text-blue-600"><Building className="w-5 h-5" /></div>
+                        <div>
+                            <h2 className="text-lg font-bold text-gray-900">Halaman Syakila Institute</h2>
+                            <p className="text-sm text-gray-500">Konten untuk halaman Syakila Institute</p>
+                        </div>
+                    </div>
+                    <Button onClick={() => handleSave('syakila_institute_content', syakilaInstitute)} disabled={saving} size="sm">
+                        <Save className="w-4 h-4 mr-2" /> Simpan
+                    </Button>
+                </div>
+                <div className="space-y-4">
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">Judul Hero</label>
+                        <input
+                            value={syakilaInstitute.hero_title || ''}
+                            onChange={(e) => setSyakilaInstitute({ ...syakilaInstitute, hero_title: e.target.value })}
+                            className="w-full p-2 border rounded-md"
+                        />
+                    </div>
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">Deskripsi Hero</label>
+                        <textarea
+                            value={syakilaInstitute.hero_desc || ''}
+                            onChange={(e) => setSyakilaInstitute({ ...syakilaInstitute, hero_desc: e.target.value })}
+                            className="w-full p-2 border rounded-md"
+                            rows={3}
+                        />
+                    </div>
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">Tentang Institute (Deskripsi)</label>
+                        <textarea
+                            value={syakilaInstitute.about_desc || ''}
+                            onChange={(e) => setSyakilaInstitute({ ...syakilaInstitute, about_desc: e.target.value })}
+                            className="w-full p-2 border rounded-md"
+                            rows={4}
+                        />
+                    </div>
+                </div>
+            </section>
+
+            {/* Halaman Unit: Kanza Training Center */}
+            <section className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                <div className="flex justify-between items-center mb-6">
+                    <div className="flex items-center gap-3">
+                        <div className="p-2 bg-red-100 rounded-lg text-red-600"><Lightbulb className="w-5 h-5" /></div>
+                        <div>
+                            <h2 className="text-lg font-bold text-gray-900">Halaman Kanza Training Center</h2>
+                            <p className="text-sm text-gray-500">Konten untuk halaman Kanza Training Center</p>
+                        </div>
+                    </div>
+                    <Button onClick={() => handleSave('kanza_content', kanzaContent)} disabled={saving} size="sm">
+                        <Save className="w-4 h-4 mr-2" /> Simpan
+                    </Button>
+                </div>
+                <div className="space-y-4">
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">Judul Hero</label>
+                        <input
+                            value={kanzaContent.hero_title || ''}
+                            onChange={(e) => setKanzaContent({ ...kanzaContent, hero_title: e.target.value })}
+                            className="w-full p-2 border rounded-md"
+                        />
+                    </div>
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">Deskripsi Hero</label>
+                        <textarea
+                            value={kanzaContent.hero_desc || ''}
+                            onChange={(e) => setKanzaContent({ ...kanzaContent, hero_desc: e.target.value })}
+                            className="w-full p-2 border rounded-md"
+                            rows={3}
+                        />
+                    </div>
+                </div>
+            </section>
+
+            {/* Halaman Unit: Bentala Foundation */}
+            <section className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                <div className="flex justify-between items-center mb-6">
+                    <div className="flex items-center gap-3">
+                        <div className="p-2 bg-green-100 rounded-lg text-green-600"><Heart className="w-5 h-5" /></div>
+                        <div>
+                            <h2 className="text-lg font-bold text-gray-900">Halaman Bentala Foundation</h2>
+                            <p className="text-sm text-gray-500">Konten untuk halaman Bentala Foundation</p>
+                        </div>
+                    </div>
+                    <Button onClick={() => handleSave('bentala_content', bentalaContent)} disabled={saving} size="sm">
+                        <Save className="w-4 h-4 mr-2" /> Simpan
+                    </Button>
+                </div>
+                <div className="space-y-4">
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">Judul Hero</label>
+                        <input
+                            value={bentalaContent.hero_title || ''}
+                            onChange={(e) => setBentalaContent({ ...bentalaContent, hero_title: e.target.value })}
+                            className="w-full p-2 border rounded-md"
+                        />
+                    </div>
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">Deskripsi Hero</label>
+                        <textarea
+                            value={bentalaContent.hero_desc || ''}
+                            onChange={(e) => setBentalaContent({ ...bentalaContent, hero_desc: e.target.value })}
+                            className="w-full p-2 border rounded-md"
+                            rows={3}
+                        />
+                    </div>
+                </div>
+            </section>
+
+            {/* Halaman Annual Report */}
+            <section className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                <div className="flex justify-between items-center mb-6">
+                    <div className="flex items-center gap-3">
+                        <div className="p-2 bg-gray-100 rounded-lg text-gray-600"><BookOpen className="w-5 h-5" /></div>
+                        <div>
+                            <h2 className="text-lg font-bold text-gray-900">Halaman Annual Report</h2>
+                            <p className="text-sm text-gray-500">Konten untuk laporan tahunan</p>
+                        </div>
+                    </div>
+                    <Button onClick={() => handleSave('annual_report_content', annualReport)} disabled={saving} size="sm">
+                        <Save className="w-4 h-4 mr-2" /> Simpan
+                    </Button>
+                </div>
+                <div className="space-y-4">
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">Judul Hero</label>
+                        <input
+                            value={annualReport.hero_title || ''}
+                            onChange={(e) => setAnnualReport({ ...annualReport, hero_title: e.target.value })}
+                            className="w-full p-2 border rounded-md"
+                        />
+                    </div>
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">Deskripsi Hero</label>
+                        <textarea
+                            value={annualReport.hero_desc || ''}
+                            onChange={(e) => setAnnualReport({ ...annualReport, hero_desc: e.target.value })}
+                            className="w-full p-2 border rounded-md"
+                            rows={3}
+                        />
+                    </div>
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">Teks Pengantar (Introduction)</label>
+                        <textarea
+                            value={annualReport.intro_text || ''}
+                            onChange={(e) => setAnnualReport({ ...annualReport, intro_text: e.target.value })}
+                            className="w-full p-2 border rounded-md"
+                            rows={5}
+                        />
+                    </div>
+                </div>
+            </section>
+
+            {/* Halaman Financial Report */}
+            <section className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                <div className="flex justify-between items-center mb-6">
+                    <div className="flex items-center gap-3">
+                        <div className="p-2 bg-yellow-100 rounded-lg text-yellow-600"><FileText className="w-5 h-5" /></div>
+                        <div>
+                            <h2 className="text-lg font-bold text-gray-900">Halaman Financial Report</h2>
+                            <p className="text-sm text-gray-500">Konten untuk laporan keuangan</p>
+                        </div>
+                    </div>
+                    <Button onClick={() => handleSave('financial_report_content', financialReport)} disabled={saving} size="sm">
+                        <Save className="w-4 h-4 mr-2" /> Simpan
+                    </Button>
+                </div>
+                <div className="space-y-4">
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">Judul Hero</label>
+                        <input
+                            value={financialReport.hero_title || ''}
+                            onChange={(e) => setFinancialReport({ ...financialReport, hero_title: e.target.value })}
+                            className="w-full p-2 border rounded-md"
+                        />
+                    </div>
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">Deskripsi Hero</label>
+                        <textarea
+                            value={financialReport.hero_desc || ''}
+                            onChange={(e) => setFinancialReport({ ...financialReport, hero_desc: e.target.value })}
+                            className="w-full p-2 border rounded-md"
+                            rows={3}
+                        />
+                    </div>
+                </div>
+            </section>
+
+            {/* Halaman Legal */}
+            <section className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                <div className="flex justify-between items-center mb-6">
+                    <div className="flex items-center gap-3">
+                        <div className="p-2 bg-slate-100 rounded-lg text-slate-600"><Scale className="w-5 h-5" /></div>
+                        <div>
+                            <h2 className="text-lg font-bold text-gray-900">Halaman Legalitas</h2>
+                            <p className="text-sm text-gray-500">Konten untuk halaman legal dan formal</p>
+                        </div>
+                    </div>
+                    <Button onClick={() => handleSave('legal_content', legalContent)} disabled={saving} size="sm">
+                        <Save className="w-4 h-4 mr-2" /> Simpan
+                    </Button>
+                </div>
+                <div className="space-y-4">
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">Judul Hero</label>
+                        <input
+                            value={legalContent.hero_title || ''}
+                            onChange={(e) => setLegalContent({ ...legalContent, hero_title: e.target.value })}
+                            className="w-full p-2 border rounded-md"
+                        />
+                    </div>
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">Deskripsi Hero</label>
+                        <textarea
+                            value={legalContent.hero_desc || ''}
+                            onChange={(e) => setLegalContent({ ...legalContent, hero_desc: e.target.value })}
+                            className="w-full p-2 border rounded-md"
+                            rows={3}
+                        />
+                    </div>
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">Pernyataan Hukum</label>
+                        <textarea
+                            value={legalContent.statement || ''}
+                            onChange={(e) => setLegalContent({ ...legalContent, statement: e.target.value })}
+                            className="w-full p-2 border rounded-md"
+                            rows={4}
+                        />
+                    </div>
                 </div>
             </section>
 

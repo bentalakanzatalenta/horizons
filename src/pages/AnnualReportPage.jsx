@@ -2,14 +2,14 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
-import { 
-  Download, 
-  BookOpen, 
-  GraduationCap, 
-  Heart, 
-  Sparkles, 
-  Briefcase, 
-  Leaf, 
+import {
+  Download,
+  BookOpen,
+  GraduationCap,
+  Heart,
+  Sparkles,
+  Briefcase,
+  Leaf,
   Globe,
   Users,
   Calendar,
@@ -23,8 +23,16 @@ import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/components/ui/use-toast';
 
+import { useSiteContent } from '@/hooks/useSiteContent';
+
 const AnnualReportPage = () => {
   const { toast } = useToast();
+  const { getContent } = useSiteContent();
+  const annualReport = getContent('annual_report_content', {});
+
+  const heroTitleText = annualReport.hero_title;
+  const heroDescText = annualReport.hero_desc || "Dokumentasi perjalanan, dampak, dan dedikasi kami dalam membangun pendidikan berbasis fitrah dan pemberdayaan manusia setahun terakhir.";
+  const introText = annualReport.intro_text;
 
   const handleDownload = () => {
     toast({
@@ -84,13 +92,13 @@ const AnnualReportPage = () => {
       </Helmet>
 
       <div className="min-h-screen bg-stone-50 font-sans">
-        
+
         {/* Hero Section */}
         <section className="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
           <div className="absolute inset-0 z-0">
-            <img 
-              src="https://images.unsplash.com/photo-1678132218412-0f18fab9b537" 
-              alt="Annual Report Background" 
+            <img
+              src="https://images.unsplash.com/photo-1678132218412-0f18fab9b537"
+              alt="Annual Report Background"
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-orange-900/90 via-amber-800/80 to-transparent mix-blend-multiply"></div>
@@ -108,25 +116,29 @@ const AnnualReportPage = () => {
                 Laporan Tahunan 2025
               </div>
               <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
-                Annual Report <br/>
-                <span className="text-orange-200">Bentala Kanza Talenta</span>
+                {heroTitleText ? heroTitleText : (
+                  <>
+                    Annual Report <br />
+                    <span className="text-orange-200">Bentala Kanza Talenta</span>
+                  </>
+                )}
               </h1>
               <p className="text-xl text-orange-100 mb-10 leading-relaxed font-light max-w-2xl">
-                Dokumentasi perjalanan, dampak, dan dedikasi kami dalam membangun pendidikan berbasis fitrah dan pemberdayaan manusia setahun terakhir.
+                {heroDescText}
               </p>
-              
+
               <div className="flex flex-col sm:flex-row gap-4 justify-center sm:justify-start">
-                <Button 
+                <Button
                   onClick={handleDownload}
-                  size="lg" 
+                  size="lg"
                   className="bg-orange-600 hover:bg-orange-700 text-white text-lg px-8 py-6 rounded-full shadow-xl transition-all hover:scale-105"
                 >
                   <Download className="mr-2 h-5 w-5" />
                   Download PDF
                 </Button>
-                <Button 
+                <Button
                   variant="outline"
-                  size="lg" 
+                  size="lg"
                   className="bg-transparent border-2 border-white text-white hover:bg-white/10 text-lg px-8 py-6 rounded-full"
                   onClick={() => {
                     document.getElementById('intro').scrollIntoView({ behavior: 'smooth' });
@@ -151,15 +163,21 @@ const AnnualReportPage = () => {
             >
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-8">Pengantar Perjalanan Setahun</h2>
               <div className="prose prose-lg mx-auto text-gray-600 leading-relaxed">
-                <p className="mb-6">
-                  Tahun 2025 adalah tahun yang penuh dengan tantangan sekaligus harapan bagi Yayasan Bentala Kanza Talenta. Di tengah dinamika perubahan sosial dan pendidikan, kami terus berikhtiar menjaga nyala api semangat untuk membersamai tumbuh kembang anak-anak Indonesia.
-                </p>
-                <p className="mb-6">
-                  Fokus kami tahun ini adalah penguatan fondasi kelembagaan dan perluasan dampak melalui sinergi antar unit. Dari ruang-ruang kelas di Sekolah Syakila hingga sesi daring di Syakila Institute, setiap langkah kami dedikasikan untuk merawat fitrah dan potensi manusia.
-                </p>
-                <p>
-                  Laporan ini bukan sekadar deretan angka, melainkan kumpulan cerita perjuangan, pembelajaran, dan cinta yang kami semai bersama seluruh pemangku kepentingan.
-                </p>
+                {introText ? (
+                  <p className="whitespace-pre-wrap">{introText}</p>
+                ) : (
+                  <>
+                    <p className="mb-6">
+                      Tahun 2025 adalah tahun yang penuh dengan tantangan sekaligus harapan bagi Yayasan Bentala Kanza Talenta. Di tengah dinamika perubahan sosial dan pendidikan, kami terus berikhtiar menjaga nyala api semangat untuk membersamai tumbuh kembang anak-anak Indonesia.
+                    </p>
+                    <p className="mb-6">
+                      Fokus kami tahun ini adalah penguatan fondasi kelembagaan dan perluasan dampak melalui sinergi antar unit. Dari ruang-ruang kelas di Sekolah Syakila hingga sesi daring di Syakila Institute, setiap langkah kami dedikasikan untuk merawat fitrah dan potensi manusia.
+                    </p>
+                    <p>
+                      Laporan ini bukan sekadar deretan angka, melainkan kumpulan cerita perjuangan, pembelajaran, dan cinta yang kami semai bersama seluruh pemangku kepentingan.
+                    </p>
+                  </>
+                )}
               </div>
             </motion.div>
           </div>
@@ -200,7 +218,7 @@ const AnnualReportPage = () => {
         {/* Program Documentation Tabs */}
         <section className="py-20 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
@@ -438,7 +456,7 @@ const AnnualReportPage = () => {
                     <div className="w-full bg-gray-200 rounded-full h-2">
                       <div className="bg-orange-500 h-2 rounded-full" style={{ width: '75%' }}></div>
                     </div>
-                    
+
                     <div className="flex justify-between text-sm font-medium text-gray-600 pt-2">
                       <span>Operasional & Pengembangan</span>
                       <span>25%</span>
@@ -461,9 +479,9 @@ const AnnualReportPage = () => {
             <p className="text-stone-300 text-lg mb-10 leading-relaxed max-w-2xl mx-auto">
               Perjalanan ini tidak mungkin terwujud tanpa dukungan para donatur, mitra, relawan, dan orang tua. Mari terus bergandengan tangan untuk tahun-tahun mendatang yang lebih gemilang.
             </p>
-            <Button 
+            <Button
               onClick={handleDownload}
-              size="lg" 
+              size="lg"
               className="bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white text-lg px-10 py-6 rounded-full shadow-2xl transition-all hover:scale-105"
             >
               Download Laporan Lengkap (PDF)

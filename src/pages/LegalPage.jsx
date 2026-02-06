@@ -3,19 +3,19 @@ import React from 'react';
 import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { 
-  Scale, 
-  FileText, 
-  Building2, 
-  MapPin, 
-  ShieldCheck, 
-  UserCheck, 
-  Users, 
-  Eye, 
-  BarChart3, 
-  Download, 
-  Mail, 
-  Phone, 
+import {
+  Scale,
+  FileText,
+  Building2,
+  MapPin,
+  ShieldCheck,
+  UserCheck,
+  Users,
+  Eye,
+  BarChart3,
+  Download,
+  Mail,
+  Phone,
   CheckCircle,
   Gavel,
   ScrollText,
@@ -24,8 +24,16 @@ import {
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/use-toast';
 
+import { useSiteContent } from '@/hooks/useSiteContent';
+
 const LegalPage = () => {
   const { toast } = useToast();
+  const { getContent } = useSiteContent();
+  const legalContent = getContent('legal_content', {});
+
+  const heroTitleText = legalContent.hero_title;
+  const heroDescText = legalContent.hero_desc || "Informasi status hukum, kepatuhan regulasi, dan komitmen kami terhadap tata kelola organisasi yang akuntabel.";
+  const identityIntroText = legalContent.identity_intro || "Yayasan Bentala Kanza Talenta adalah lembaga yang sah secara hukum dan beroperasi sepenuhnya di bawah regulasi Republik Indonesia. Kami menjunjung tinggi prinsip transparansi dan akuntabilitas dalam setiap aspek tata kelola, memastikan bahwa setiap amanah yang kami terima dikelola sesuai dengan ketentuan perundang-undangan yang berlaku.";
 
   const handleDownload = (docName) => {
     toast({
@@ -55,7 +63,7 @@ const LegalPage = () => {
       </Helmet>
 
       <div className="min-h-screen bg-stone-50 font-sans">
-        
+
         {/* Hero Section */}
         <section className="relative py-24 bg-gradient-to-br from-stone-900 via-stone-800 to-orange-900 overflow-hidden text-white">
           <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
@@ -68,22 +76,26 @@ const LegalPage = () => {
             >
               <Scale className="w-8 h-8 text-orange-400" />
             </motion.div>
-            <motion.h1 
+            <motion.h1
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
               className="text-3xl md:text-5xl lg:text-6xl font-bold mb-6"
             >
-              Legal & Formal <br />
-              <span className="text-orange-200">Yayasan Bentala Kanza Talenta</span>
+              {heroTitleText ? heroTitleText : (
+                <>
+                  Legal & Formal <br />
+                  <span className="text-orange-200">Yayasan Bentala Kanza Talenta</span>
+                </>
+              )}
             </motion.h1>
-            <motion.p 
+            <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
               className="text-lg md:text-xl text-stone-300 max-w-2xl mx-auto font-light"
             >
-              Informasi status hukum, kepatuhan regulasi, dan komitmen kami terhadap tata kelola organisasi yang akuntabel.
+              {heroDescText}
             </motion.p>
           </div>
         </section>
@@ -100,8 +112,9 @@ const LegalPage = () => {
               <div className="w-16 h-1 bg-orange-500 mx-auto rounded-full mb-8"></div>
               <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6">Pernyataan Hukum</h2>
               <p className="text-lg text-gray-700 leading-relaxed">
-                Yayasan Bentala Kanza Talenta adalah lembaga yang sah secara hukum dan beroperasi sepenuhnya di bawah regulasi Republik Indonesia. Kami menjunjung tinggi prinsip transparansi dan akuntabilitas dalam setiap aspek tata kelola, memastikan bahwa setiap amanah yang kami terima dikelola sesuai dengan ketentuan perundang-undangan yang berlaku.
+                {identityIntroText}
               </p>
+
             </motion.div>
           </div>
         </section>
@@ -109,7 +122,7 @@ const LegalPage = () => {
         {/* Legal Identity */}
         <section className="py-20 bg-stone-50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div 
+            <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
@@ -120,7 +133,7 @@ const LegalPage = () => {
               <p className="text-gray-600">Detail legalitas dan administrasi resmi lembaga</p>
             </motion.div>
 
-            <motion.div 
+            <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
@@ -136,7 +149,7 @@ const LegalPage = () => {
                 { icon: FileText, label: "NPWP", value: "12.345.678.9-123.000" }, // Placeholder NPWP
                 { icon: MapPin, label: "Domisili Hukum", value: "Dusun Cilempung, RT.01/RW.07, Pasirjaya, Cilamaya Kulon, Karawang, Jawa Barat 41384", fullWidth: true }
               ].map((item, index) => (
-                <motion.div 
+                <motion.div
                   key={index}
                   variants={fadeInUp}
                   className={`bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow border border-stone-100 ${item.fullWidth ? 'md:col-span-2 lg:col-span-3' : ''}`}
@@ -159,7 +172,7 @@ const LegalPage = () => {
         {/* Scope of Activities */}
         <section className="py-20 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div 
+            <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
@@ -204,7 +217,7 @@ const LegalPage = () => {
         {/* Organizational Structure */}
         <section className="py-20 bg-stone-900 text-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div 
+            <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
@@ -217,7 +230,7 @@ const LegalPage = () => {
 
             <div className="space-y-8">
               {/* Pembina */}
-              <motion.div 
+              <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
@@ -234,7 +247,7 @@ const LegalPage = () => {
               </motion.div>
 
               {/* Pengurus */}
-              <motion.div 
+              <motion.div
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
@@ -261,7 +274,7 @@ const LegalPage = () => {
               </motion.div>
 
               {/* Pengawas */}
-              <motion.div 
+              <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
@@ -282,7 +295,7 @@ const LegalPage = () => {
         {/* Compliance & Accountability */}
         <section className="py-20 bg-stone-50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div 
+            <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
@@ -322,7 +335,7 @@ const LegalPage = () => {
         {/* Legal Documents */}
         <section className="py-20 bg-white">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div 
+            <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
@@ -338,7 +351,7 @@ const LegalPage = () => {
                 { title: "Salinan Akta Pendirian (Ringkasan)", type: "PDF Document", size: "1.2 MB" },
                 { title: "SK Kemenkumham RI", type: "PDF Document", size: "850 KB" }
               ].map((doc, index) => (
-                <motion.div 
+                <motion.div
                   key={index}
                   whileHover={{ y: -5 }}
                   className="flex items-center justify-between p-6 bg-stone-50 rounded-xl border border-stone-200 shadow-sm"
@@ -350,9 +363,9 @@ const LegalPage = () => {
                       <p className="text-xs text-stone-500">{doc.type} • {doc.size}</p>
                     </div>
                   </div>
-                  <Button 
-                    size="sm" 
-                    variant="outline" 
+                  <Button
+                    size="sm"
+                    variant="outline"
                     className="shrink-0 ml-4 border-orange-200 text-orange-700 hover:bg-orange-50 hover:text-orange-800"
                     onClick={() => handleDownload(doc.title)}
                   >
@@ -362,7 +375,7 @@ const LegalPage = () => {
                 </motion.div>
               ))}
             </div>
-            
+
             <p className="text-center text-xs text-stone-500 mt-8 italic">
               * Dokumen lengkap lainnya dapat diakses melalui permohonan resmi tertulis ke kantor sekretariat yayasan untuk keperluan verifikasi atau audit.
             </p>
@@ -372,7 +385,7 @@ const LegalPage = () => {
         {/* Official Contact */}
         <section className="py-20 bg-gradient-to-br from-orange-50 to-amber-50">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div 
+            <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
@@ -381,7 +394,7 @@ const LegalPage = () => {
             >
               <div className="p-8 md:p-12 text-center">
                 <h2 className="text-2xl font-bold text-gray-900 mb-8">Kontak Resmi Sekretariat</h2>
-                
+
                 <div className="grid md:grid-cols-3 gap-8">
                   <div className="flex flex-col items-center">
                     <div className="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center mb-4 text-orange-600">
