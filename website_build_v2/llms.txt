@@ -1,0 +1,13 @@
+## Pages
+- [🌱 Program Bentala Foundation - Yayasan Bentala Kanza Talenta](/bentalafoundation): Unit Sosial & Kemanusiaan Yayasan Bentala Kanza Talenta. Berfokus pada Sponsorship, Bentala Operations Support, dan Bentala Care untuk kesejahteraan masyarakat.
+- [Dampak & Transparansi - Yayasan Bentala Kanza Talenta](/impact): Lihat dampak nyata program Yayasan Bentala Kanza Talenta dan laporan transparansi keuangan kami dalam memberikan pendidikan berkualitas bagi anak-anak Indonesia.
+- [Dashboard Admin - Yayasan Bentala](/admindashboard): No description available
+- [Kanza Talenta Center - Pengembangan Potensi & Kesehatan Mental | Yayasan Bentala](/kanzatrainingcenter): Pusat identifikasi, pendampingan, dan pengembangan potensi berbasis fitrah. Layanan asesmen bakat, konseling, dan pelatihan untuk individu, keluarga, dan pendidik.
+- [Kontak & Bergabung - Yayasan Bentala Kanza Talenta](/contactjoin): Bergabunglah dengan Yayasan Bentala Kanza Talenta melalui donasi, kemitraan, atau relawan.
+- [Kontak & Bergabung - Yayasan Bentala Kanza Talenta](/contact): Hubungi Yayasan Bentala Kanza Talenta atau bergabung sebagai donatur dan relawan.
+- [Laporan Keuangan - Transparansi & Akuntabilitas Yayasan Bentala](/financialreport): Laporan keuangan tahunan Yayasan Bentala Kanza Talenta. Bentuk komitmen kami terhadap transparansi, akuntabilitas, dan amanah donatur.
+- [Legal & Formal - Yayasan Bentala Kanza Talenta](/legal): Informasi legalitas, status hukum, dan struktur organisasi Yayasan Bentala Kanza Talenta sebagai wujud kepatuhan dan tata kelola yang transparan.
+- [Login Admin - Yayasan Bentala Kanza Talenta](/adminlogin): No description available
+- [Sekolah Syakila - Pendidikan Berkualitas Berbasis Nilai Islami | Yayasan Bentala Kanza Talenta](/sekolahsyakila): Sekolah Syakila menawarkan pendidikan berkualitas dengan kurikulum terintegrasi, tenaga pendidik profesional, dan fasilitas modern. Daftar sekarang untuk masa depan cerah anak Anda.
+- [Syakila Institute - Pengembangan Skill & Potensi Diri | Yayasan Bentala](/syakilainstitute): Syakila Institute menyelenggarakan kelas daring pengembangan hard skill dan soft skill yang aplikatif, relevan, dan berbasis fitrah untuk mahasiswa, profesional, dan umum.
+- [Tentang Kami - Yayasan Bentala Kanza Talenta](/about): Pelajari lebih lanjut tentang Yayasan Bentala Kanza Talenta, visi, misi, dan nilai-nilai yang kami pegang dalam memberikan pendidikan berkualitas bagi anak-anak Indonesia.
